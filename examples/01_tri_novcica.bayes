@@ -1,0 +1,11 @@
+// Tri bacanja poštenog novčića: verovatnoća da padnu bar 2 glave.
+// Očekivano: query = 0.5
+model TriNovcica {
+    int glave = 0;
+    for i in 0..3 {
+        if (flip(0.5)) {
+            glave = glave + 1;
+        }
+    }
+    query(glave >= 2);
+}

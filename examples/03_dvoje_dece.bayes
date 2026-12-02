@@ -1,0 +1,8 @@
+// Problem dvoje dece: bar jedno je dečak, kolika je verovatnoća da su oba dečaci?
+// Očekivano: query = 1/3 = 0.3333
+model DvojeDece {
+    bool prvo_decak = flip(0.5);
+    bool drugo_decak = flip(0.5);
+    observe(prvo_decak || drugo_decak);
+    query(prvo_decak && drugo_decak);
+}

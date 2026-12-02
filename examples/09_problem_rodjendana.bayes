@@ -1,0 +1,19 @@
+// Problem rođendana: verovatnoća da bar dve od 23 osobe slave rođendan istog dana.
+// Očekivano: query = 0.5073
+model ProblemRodjendana {
+    bool[365] zauzet;
+    for d in 0..365 {
+        zauzet[d] = false;
+    }
+
+    bool sudar = false;
+    for osoba in 0..23 {
+        int dan = rand_int(0, 364);
+        if (zauzet[dan]) {
+            sudar = true;
+        }
+        zauzet[dan] = true;
+    }
+
+    query(sudar);
+}

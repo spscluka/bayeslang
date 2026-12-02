@@ -1,0 +1,22 @@
+// Monty Hall: verovatnoća da igrač pobedi ako uvek promeni vrata.
+// Očekivano: query = 2/3 = 0.6667
+model MontyHall {
+    int nagrada = rand_int(1, 3);
+    int prvi_izbor = rand_int(1, 3);
+    int voditelj_otvara = 0;
+
+    if (prvi_izbor == nagrada) {
+        int drugi = (prvi_izbor % 3) + 1;
+        int treci = ((prvi_izbor + 1) % 3) + 1;
+        if (flip(0.5)) {
+            voditelj_otvara = drugi;
+        } else {
+            voditelj_otvara = treci;
+        }
+    } else {
+        voditelj_otvara = 6 - nagrada - prvi_izbor;
+    }
+
+    int novi_izbor = 6 - prvi_izbor - voditelj_otvara;
+    query(novi_izbor == nagrada);
+}

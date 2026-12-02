@@ -1,0 +1,12 @@
+{
+  "01_tri_novcica.bayes":          {"output": "query",  "expected": 0.5,                "strategies": ["mc", "enum"]},
+  "02_dve_kockice.bayes":          {"output": "query",  "expected": 0.2777777777777778, "strategies": ["mc", "enum"]},
+  "03_dvoje_dece.bayes":           {"output": "query",  "expected": 0.3333333333333333, "strategies": ["mc", "enum"]},
+  "04_medicinski_test.bayes":      {"output": "query",  "expected": 0.1610169491525424, "strategies": ["mc", "enum"]},
+  "05_monty_hall.bayes":           {"output": "query",  "expected": 0.6666666666666666, "strategies": ["mc", "enum"]},
+  "06_urna_bez_vracanja.bayes":    {"output": "query",  "expected": 0.1333333333333333, "strategies": ["mc", "enum"]},
+  "07_bajesova_mreza.bayes":       {"output": "query",  "expected": 0.3576876756322762, "strategies": ["mc", "enum"]},
+  "08_geometrijska_raspodela.bayes": {"output": "expect", "expected": 2.0,              "strategies": ["mc"], "note": "while petlja: beskonacno mnogo ishoda"},
+  "09_problem_rodjendana.bayes":   {"output": "query",  "expected": 0.5072972343239857, "strategies": ["mc"], "note": "enumeracija teorijski moguca ali nepraktična (365^23 ishoda)"},
+  "10_jedinicni_krug.bayes":       {"output": "query",  "expected": 0.7853981633974483, "strategies": ["mc"], "note": "kontinualna raspodela uniform(a, b)"}
+}

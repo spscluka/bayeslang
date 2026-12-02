@@ -1,0 +1,8 @@
+// Zbir dve kockice je bar 9.
+// Očekivano: query = 10/36 = 0.2778
+model DveKockice {
+    int k1 = rand_int(1, 6);
+    int k2 = rand_int(1, 6);
+    int zbir = k1 + k2;
+    query(zbir >= 9);
+}

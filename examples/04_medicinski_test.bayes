@@ -1,0 +1,15 @@
+// Bajesov medicinski test: 1% obolelih, test 95% tačan, 5% lažno pozitivnih.
+// Očekivano: query = 0.1610
+model MedicinskiTest {
+    bool bolestan = flip(0.01);
+    bool pozitivan = false;
+
+    if (bolestan) {
+        pozitivan = flip(0.95);
+    } else {
+        pozitivan = flip(0.05);
+    }
+
+    observe(pozitivan);
+    query(bolestan);
+}

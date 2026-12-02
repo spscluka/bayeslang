@@ -1,0 +1,12 @@
+// Kontinualna Monte Karlo simulacija: verovatnoća da slučajna tačka iz jediničnog kvadrata
+// pada u jedinični krug.
+// Očekivano: query = pi/4 = 0.7854
+fn u_krugu(float x, float y) -> bool {
+    return (x * x + y * y) <= 1.0;
+}
+
+model JedinicniKrug {
+    float x = uniform(0.0, 1.0);
+    float y = uniform(0.0, 1.0);
+    query(u_krugu(x, y));
+}

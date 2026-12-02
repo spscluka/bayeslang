@@ -1,0 +1,9 @@
+// Geometrijska raspodela: očekivani broj bacanja novčića do prve glave.
+// Očekivano: expect = 2.0
+model GeometrijskaRaspodela {
+    int bacanja = 1;
+    while (!flip(0.5)) {
+        bacanja = bacanja + 1;
+    }
+    expect(bacanja);
+}

@@ -1,0 +1,24 @@
+// Bajesova mreža: kiša, prskalica i mokra trava. Kolika je verovatnoća kiše ako je trava mokra?
+// Očekivano: query = 0.3577
+model BajesovaMreza {
+    bool kisa = flip(0.2);
+    bool prskalica = false;
+
+    if (kisa) {
+        prskalica = flip(0.01);
+    } else {
+        prskalica = flip(0.4);
+    }
+
+    bool mokra_trava = false;
+    if (kisa && prskalica) {
+        mokra_trava = flip(0.99);
+    } else if (kisa && !prskalica) {
+        mokra_trava = flip(0.8);
+    } else if (!kisa && prskalica) {
+        mokra_trava = flip(0.9);
+    }
+
+    observe(mokra_trava);
+    query(kisa);
+}

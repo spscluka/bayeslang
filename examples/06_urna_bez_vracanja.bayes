@@ -1,0 +1,15 @@
+// Izvlačenje iz urne bez vraćanja (4 crvene, 6 plavih): obe izvučene su crvene.
+// Očekivano: query = 2/15 = 0.1333
+model UrnaBezVracanja {
+    int crvene = 4;
+    int ukupno = 10;
+
+    bool prva_crvena = flip((crvene * 1.0) / ukupno);
+    if (prva_crvena) {
+        crvene = crvene - 1;
+    }
+    ukupno = ukupno - 1;
+
+    bool druga_crvena = flip((crvene * 1.0) / ukupno);
+    query(prva_crvena && druga_crvena);
+}
